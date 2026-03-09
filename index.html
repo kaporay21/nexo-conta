@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXO | Gestión Empresarial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <span class="text-2xl font-bold text-blue-900">NEXO</span>
+            </div>
+            <a href="#portal" class="bg-blue-900 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-800 transition">Portal Clientes</a>
+        </div>
+    </nav>
+
+    <header class="bg-blue-900 text-white py-20 px-6 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Asesoría Contable en Tucumán</h1>
+        <p class="text-xl text-blue-100 mb-8">Gestión profesional para Monotributistas y PyMEs.</p>
+    </header>
+
+    <section id="portal" class="py-16 container mx-auto px-6">
+        <div class="max-w-lg mx-auto bg-white p-10 rounded-3xl shadow-2xl border border-gray-100">
+            <div class="text-center mb-8">
+                <i class="fas fa-folder-open text-5xl text-blue-900 mb-4"></i>
+                <h2 class="text-3xl font-bold text-gray-800">Acceso a Mis Documentos</h2>
+                <p class="text-gray-500 mt-2">Ingresa tu CUIT para descargar VEPs y Recibos.</p>
+            </div>
+
+            <form id="portalForm" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">CUIT (sin guiones)</label>
+                    <input type="text" id="cuitInput" required 
+                           class="w-full p-4 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-center text-xl tracking-widest"
+                           placeholder="20XXXXXXXXX">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition shadow-lg text-lg">
+                    VER MIS ARCHIVOS
+                </button>
+            </form>
+            <div id="errorMsg" class="mt-4 text-center text-red-600 font-medium hidden">
+                CUIT no encontrado. Por favor, contacta al estudio.
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center">
+        <p>© 2026 NEXO - Gestión Empresarial. Tucumán, Argentina.</p>
+    </footer>
+
+    <script>
+        // CONFIGURACIÓN DE TU "BASE DE DATOS" (Google Drive)
+        // Crea una carpeta en Drive para cada cliente y pega aquí el enlace "Compartir" (lector)
+        const baseDeDatosClientes = {
+            "20123456789": "https://drive.google.com/drive/folders/ID_DE_LA_CARPETA_CLIENTE_1",
+            "27987654321": "https://drive.google.com/drive/folders/ID_DE_LA_CARPETA_CLIENTE_2",
+            "ADMIN": "https://drive.google.com/drive/folders/TU_CARPETA_GENERAL"
+        };
+
+        document.getElementById('portalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const cuit = document.getElementById('cuitInput').value.trim();
+            const error = document.getElementById('errorMsg');
+            
+            if (baseDeDatosClientes[cuit]) {
+                // Si el CUIT existe, lo enviamos a su carpeta de Drive
+                window.open(baseDeDatosClientes[cuit], '_blank');
+                error.classList.add('hidden');
+            } else {
+                // Si no existe, mostramos error
+                error.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
